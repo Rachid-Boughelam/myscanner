@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyScannerApp</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+
+<body>
+  <div class="container">
+
+
+    <!-- PAGE D'ACCUEIL -->
+    <section id="home-page">
+      <h1>Bienvenue sur MyScannerApp</h1> <button id="go-login">Se connecter</button> <button id="go-signup">Créer un
+        compte</button>
+    </section> 
+    
+    <!-- PAGE CONNEXION -->
+    <section id="login-page" style="display:none">
+      <h2>Se connecter</h2>
+      <form id="login-form"> <input type="email" id="login-email" placeholder="Email" required> <input type="password"
+          id="login-password" placeholder="Mot de passe" required> <button type="submit">Connexion</button> </form>
+      <div id="login-message"></div> <button class="back-home">Retour</button>
+    </section> 
+    
+    <!-- PAGE CREATION DE COMPTE -->
+    <section id="signup-page" style="display:none">
+      <h2>Créer un compte</h2>
+      <form id="signup-form"> <input type="email" id="signup-email" placeholder="Email" required> <input type="password"
+          id="signup-password" placeholder="Mot de passe" required> <button type="submit">Créer un compte</button>
+      </form>
+      <div id="signup-message"></div> <button class="back-home">Retour</button>
+    </section> 
+    
+    <!-- PAGE DASHBOARD -->
+    <section id="dashboard-page" style="display:none">
+      <h2>Dashboard</h2> 
+      
+      <!-- MENU DASHBOARD -->
+      <div id="dashboard-menu"> <button id="btn-users">Utilisateurs enregistrés</button> <button id="btn-scan">Scanner
+          un QR Code</button> </div> 
+          
+          <!-- CONTENU DASHBOARD -->
+      <div id="dashboard-view"> 
+        <p>Score actuel : <span id="current-score">0</span></p>
+
+        
+        <!-- LISTE UTILISATEURS -->
+        <div id="users-section" style="display:none">
+          <h3>Utilisateurs enregistrés</h3>
+          <div id="users-list"></div>
+        </div> 
+        
+        <!-- SCANNEUR QR -->
+        <div id="scanner-section" style="display:none">
+          <h3>Scanner un QR Code</h3> <button id="scan-qr">Démarrer le scan</button> <video id="camera" width="300"
+            height="300" style="border:1px solid #444"></video>
+          <h4>Résultat :</h4>
+          <div id="scan-result"></div>
+        </div>
+      </div> <button id="logout">Se déconnecter</button>
+    </section>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
